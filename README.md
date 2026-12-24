@@ -34,7 +34,7 @@ src/rating/           stage-discharge rating curves
 src/scores/           NSE, percent bias, PE and TPE, POD, FAR and CSI, persistence
 src/tools/            loops over stations, loading and saving
 
-python/               download scripts and preparation of the data tables
+python/               download scripts, data tables and check of the rating curves
 tests/                checks with small examples of known result
 ```
 
@@ -87,6 +87,7 @@ The PNG files are written to `figures/`. Figure 4 needs an internet connection f
 - **PE and TPE** (`peak_error.m`, `evaluate_floods.m`). For the largest flow of each year, the single forecast issued *h* hours before the crest is searched over its full 18-hour horizon. A forecast issued after the crest is never used. `tests/test_scores.m` holds the worked example of the paper.
 - **POD, FAR and CSI** (`exceedance_scores.m`). Single hours at or above a flood threshold are counted. Hours are not grouped into events, and no timing tolerance is applied. Undefined scores are NaN.
 - **Flood thresholds** (`convert_flood_stages.m`). NOAA flood stages are converted to streamflow with one empirical rating curve per station and calendar year. A stage outside the range observed in that year is not converted. Rating curves are not applied to any forecast.
+- **Check of the rating curves** (`python/verify_rating_curves_with_usgs.py`). The converted thresholds are compared with the current USGS ratings at the same stage (Text S2). The script downloads the ratings and needs only `data/flood_thresholds.csv`. The USGS ratings are not used for the conversion.
 
 ## Software
 
